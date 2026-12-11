@@ -1,0 +1,3 @@
+[submodule ".claude/skills/easyeda-cli"]
+	path = .claude/skills/easyeda-cli
+	url = https://github.com/easyeda/easyeda-cli-skill
