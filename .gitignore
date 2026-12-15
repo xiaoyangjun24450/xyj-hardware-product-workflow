@@ -1,26 +1,17 @@
-# 根目录可以同时用作硬件项目。只收录技能仓库的入口、源码和维护工具。
+# 根目录可以同时用作硬件项目。只收录通用技能、脚本和文档。
 /*
 !/.gitignore
 !/.gitmodules
 !/README.md
 !/docs/
 !/scripts/
-!/.claude/
-!/.agents/
-/.claude/*
-/.agents/*
-!/.claude/skills/
-!/.agents/skills/
+!/skills/
 
-# 这四个目录及其 Codex 链接由 scripts/setup-eda.sh 按锁定版本还原。
-/.claude/skills/easyeda-schematic-review/
-/.claude/skills/lceda-layout-skill/
-/.claude/skills/lceda-pcb-automation/
-/.claude/skills/modular-schematic-layout/
-/.agents/skills/easyeda-schematic-review
-/.agents/skills/lceda-layout-skill
-/.agents/skills/lceda-pcb-automation
-/.agents/skills/modular-schematic-layout
+# 外部工具由 scripts/setup-eda.sh 按锁定版本还原。
+/skills/easyeda-schematic-review/
+/skills/lceda-layout-skill/
+/skills/lceda-pcb-automation/
+/skills/modular-schematic-layout/
 
 # 技能内部的本地环境和缓存。保留模板和测试夹具中的同名产品文件。
 .venv/

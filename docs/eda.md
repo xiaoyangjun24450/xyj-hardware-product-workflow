@@ -2,7 +2,7 @@
 
 [返回仓库首页](../README.md)
 
-在技能仓库根目录执行 `bash scripts/setup-eda.sh`。脚本使用 Git、Bash 和 tar，初始化缺失的 CLI 子模块，从 GitHub 获取另外四个指定版本，再建立 Codex 入口。安装技能不会启动编辑器或安装 Python 依赖。
+在技能仓库根目录执行 `bash scripts/setup-eda.sh`。脚本使用 Git、Bash 和 tar，初始化缺失的 CLI 子模块，从 GitHub 获取另外四个指定版本，统一放在 `skills/` 下。安装技能不会启动编辑器或安装 Python 依赖。
 
 ## 来源和版本
 
@@ -14,7 +14,7 @@
 | [lceda-layout-skill](https://github.com/staystrongluo-eng/lceda-layout-skill/tree/19820c1b6177125ce4c8e8776cb2e4062ced101b) | 目录与 [PDF 环境说明补丁](../scripts/eda/lceda-layout-skill.patch) | Python，提取 PDF 时需要 pypdf |
 | [lceda-pcb-automation](https://github.com/v0id-byte/lceda-pcb-automation/tree/8edf100a2abbc4928f33e6a9d5257c7d7bd1c307) | 目录与 [Linux 环境说明补丁](../scripts/eda/lceda-pcb-automation.patch) | Bash、Python 3.10+、requirements.txt 和专业版 CLI |
 
-四个扩展的来源及提交号由 [sources.lock](../scripts/eda/sources.lock) 固定。重复执行会保留已有目录及其本地改动，不检查或替换已有版本。只需要 CLI 时可单独运行 `git submodule update --init -- .claude/skills/easyeda-cli`。
+四个扩展的来源及提交号由 [sources.lock](../scripts/eda/sources.lock) 固定。重复执行会保留已有目录及其本地改动，不检查或替换已有版本。只需要 CLI 时可单独运行 `git submodule update --init -- skills/easyeda-cli`。
 
 各工具沿用上游授权。CLI 和原理图审查工具随附 Apache-2.0，PCB 自动化工具随附 MIT。其余两份技能在锁定版本的安装目录中未附 LICENSE，分发前请核对上游授权。
 
@@ -23,7 +23,7 @@
 用随工具提供的 NE555 网表试跑。结果写入一个新临时目录，可以直接打开打印出的 `report.html` 路径。
 
 ```bash
-review=.claude/skills/easyeda-schematic-review
+review=skills/easyeda-schematic-review
 out=$(mktemp -d)
 node "$review/scripts/review.mjs" run --source file \
   --netlist "$review/tests/fixtures/projects/ne555.enet" \
@@ -38,11 +38,11 @@ node "$review/scripts/review.mjs" run --source file \
 
 ```bash
 (
-  cd .claude/skills/lceda-layout-skill || exit 1
+  cd skills/lceda-layout-skill || exit 1
   uv venv .venv && uv pip install --python .venv/bin/python pypdf
 )
 (
-  cd .claude/skills/lceda-pcb-automation || exit 1
+  cd skills/lceda-pcb-automation || exit 1
   uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 )
 ```
@@ -50,7 +50,7 @@ node "$review/scripts/review.mjs" run --source file \
 已有 `.venv` 时跳过创建。Linux 下使用 PCB 自动化工具时，先在终端设置编辑器路径和板级工作目录。
 
 ```bash
-cd .claude/skills/lceda-pcb-automation
+cd skills/lceda-pcb-automation
 source .venv/bin/activate
 export LCEDA_BIN="$(command -v lceda-pro)"
 export LCEDA_WORK="$HOME/pcb-work/board-a"
@@ -64,6 +64,6 @@ mkdir -p "$LCEDA_WORK"
 以下两组测试使用随附样例，在技能仓库根目录执行。
 
 ```bash
-(cd .claude/skills/easyeda-schematic-review && node --test tests/rules.test.mjs)
-(cd .claude/skills/lceda-layout-skill && python3 -B -m unittest discover -s tests)
+(cd skills/easyeda-schematic-review && node --test tests/rules.test.mjs)
+(cd skills/lceda-layout-skill && python3 -B -m unittest discover -s tests)
 ```
