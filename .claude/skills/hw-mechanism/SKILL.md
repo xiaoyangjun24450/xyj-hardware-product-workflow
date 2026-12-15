@@ -9,6 +9,8 @@ description: 用于涉及夹紧、丝杆、螺杆、滑块、导轨、铰链、�
 
 **必读：** `../hardware-product/shared/conventions.md`
 
+涉及传力、夹紧、回退或防脱时，参阅[运动传递与回退](../hardware-product/references/motion-and-clamping.md)。
+
 ## 任务：运动定义
 
 - **输入**：用户流程（有效）；整机方案或其草案；相关外购件的接口说明（有效）

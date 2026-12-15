@@ -1,0 +1,7 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -7,2 +7,4 @@
+
++提取数据手册时，在本 Skill 目录使用 `.venv/bin/python tools/extract_layout.py`。若本目录缺少 `.venv`，先运行 `uv venv .venv && uv pip install --python .venv/bin/python pypdf`。
++
+ > 定位：面向嘉立创EDA专业版的工程级绘板规范、只读审板与原生质检闭环。完整人工规范见 `rules/LCEDA-RULES.md`，机检判据见 `rules/lceda-rules.yaml`。

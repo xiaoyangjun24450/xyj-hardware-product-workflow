@@ -9,6 +9,8 @@ description: 用于外购件（非板载）的选型、接口说明、线材与�
 
 **必读：** `../hardware-product/shared/conventions.md`
 
+选型时使用[外购件清单](../hardware-product/templates/design.md)和[单件描述](../hardware-product/templates/part-description.md)。确定型号后按[接口说明](../hardware-product/templates/part-interface.md)整理数据。核对配套关系和资料来源时参阅[外购件与接口](../hardware-product/references/electronics-and-interfaces.md)。
+
 ## 任务：选型
 
 - **输入**：用户流程（有效）；整机方案或其草案（有则读入，无则跳过）

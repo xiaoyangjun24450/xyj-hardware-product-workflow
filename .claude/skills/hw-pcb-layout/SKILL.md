@@ -9,7 +9,14 @@ description: 用于自制 PCB 的布板时：需要在嘉立创 EDA 中创建原
 
 **必读：** `../hardware-product/shared/conventions.md`
 
-**工具链：** easyeda-cli（操作嘉立创 EDA Pro 客户端的 CLI 工具 skill）。所有对 EDA 的操作通过 easyeda-cli 进行，不手工操作编辑器界面。工具使用细节参考 easyeda-cli 的 SKILL.md。
+**工具链：** 使用同级 `easyeda-cli/SKILL.md` 说明的专业版 CLI 操作编辑器。按当前任务选择已安装的辅助技能，沿用项目确认的元件、约束和输出目录。
+
+| 当前任务 | 可选技能 |
+| --- | --- |
+| 整理原理图分区、连线和标注 | `modular-schematic-layout` |
+| 只读检查原理图网表 | `easyeda-schematic-review` |
+| 核对布局、叠层和工艺规则 | `lceda-layout-skill` |
+| 在工程副本上试布线、复查 DRC 和导出结果 | `lceda-pcb-automation` |
 
 ## 任务：布板
 
