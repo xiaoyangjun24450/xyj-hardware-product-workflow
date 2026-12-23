@@ -1,13 +1,12 @@
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -29,4 +29,9 @@
+@@ -29,4 +29,8 @@
 
-+本项目在 Linux 下使用嘉立创专业版。进入本 Skill 目录后，按下面的方式加载项目内的环境。每块板单独设置 `LCEDA_WORK`，避免混用会话和几何数据。
++优先复用满足 requirements.txt 的隔离环境。仅在获准新建环境及安装依赖后，可参考 `uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt`，保留已有环境。
 +
-+新检出项目时，若本目录缺少 `.venv`，先运行 `uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt`。
++按实际平台设置客户端路径，逐板指定独立的 `LCEDA_WORK`，避免混用会话和几何数据。以下为 Linux 示例，先激活选定的环境，并将 `myboard` 换成当前板名。
 +
  ```bash
 -python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-+source .venv/bin/activate
-+export LCEDA_BIN="$(command -v lceda-pro)"
++export LCEDA_BIN="${LCEDA_BIN:-$(command -v lceda-pro)}"
  export LCEDA_WORK=~/pcb-work/myboard          # holds project.json, sid.txt, geom.json, poured.json

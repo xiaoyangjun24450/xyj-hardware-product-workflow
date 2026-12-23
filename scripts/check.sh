@@ -28,6 +28,6 @@ temp=$(mktemp -d)
 trap 'rm -rf "$temp"' EXIT
 cp "$skill/templates/product.md" "$temp/product.md"
 cp "$skill/templates/status.md" "$temp/状态.md"
-echo '| product.md | 用户流程 | v1 | hardware-product | — | — | 待确认 |' >> "$temp/状态.md"
+echo '| product.md | 用户流程 | v1 | hardware-product | — | — | 待确认 | — |' >> "$temp/状态.md"
 python3 -B "$skill/shared/scripts/check_status.py" "$temp"
 python3 -B -m unittest discover -b -s "$skill/shared/scripts"

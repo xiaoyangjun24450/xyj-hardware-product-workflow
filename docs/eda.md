@@ -2,7 +2,9 @@
 
 [返回仓库首页](../README.md)
 
-在技能仓库根目录执行 `bash scripts/setup-eda.sh`。脚本使用 Git、Bash 和 tar，初始化缺失的 CLI 子模块，从 GitHub 获取另外四个指定版本，统一放在 `skills/` 下。安装技能不会启动编辑器或安装 Python 依赖。
+在技能仓库根目录执行 `bash scripts/eda/check-versions.sh`，离线查看工具入口、来源版本和补丁状态。按任务核对所需能力。缺少编辑器接口时，仍可根据已有网表、工程导出或获准的只读接口完成适用检查。编辑、保存和导出需要分别验证。
+
+需要整套扩展且已获准下载和安装时，执行 `bash scripts/setup-eda.sh`。脚本使用 Git、Bash 和 tar，初始化空的 CLI 子模块，从 GitHub 获取另外四个指定版本，统一放在 `skills/` 下。安装技能不会启动编辑器或安装 Python 依赖。
 
 ## 来源和版本
 
@@ -14,7 +16,10 @@
 | [lceda-layout-skill](https://github.com/staystrongluo-eng/lceda-layout-skill/tree/19820c1b6177125ce4c8e8776cb2e4062ced101b) | 目录与 [PDF 环境说明补丁](../scripts/eda/lceda-layout-skill.patch) | Python，提取 PDF 时需要 pypdf |
 | [lceda-pcb-automation](https://github.com/v0id-byte/lceda-pcb-automation/tree/8edf100a2abbc4928f33e6a9d5257c7d7bd1c307) | 目录与 [Linux 环境说明补丁](../scripts/eda/lceda-pcb-automation.patch) | Bash、Python 3.10+、requirements.txt 和专业版 CLI |
 
-四个扩展的来源及提交号由 [sources.lock](../scripts/eda/sources.lock) 固定。重复执行会保留已有目录及其本地改动，不检查或替换已有版本。只需要 CLI 时可单独运行 `git submodule update --init -- skills/easyeda-cli`。
+CLI 提交由仓库的子模块指针固定，其他四项见 [sources.lock](../scripts/eda/sources.lock)。只需 CLI 时，获准后可用 `git submodule update --init -- skills/easyeda-cli` 初始化空子模块。整套安装脚本保留已有目录、虚拟环境及本地改动，完成后运行[只读检查](../scripts/eda/check-versions.sh)。
+
+- 独立检出比较 Git HEAD，新安装的归档比较 `.workflow-revision` 中的来源提交。旧目录没有记录时报告未知。提交一致仍可能有本地修改。
+- 当前补丁通过反向试检核对。补丁有差异、版本不同或未知时，先核对当前任务所需的行为，不能假定已安装锁定版本。检查脚本退出成功仅表示扫描完成。
 
 各工具沿用上游授权。CLI 和原理图审查工具随附 Apache-2.0，PCB 自动化工具随附 MIT。其余两份技能在锁定版本的安装目录中未附 LICENSE，分发前请核对上游授权。
 
@@ -34,25 +39,24 @@ node "$review/scripts/review.mjs" run --source file \
 
 ## 布局和布线环境
 
-只为需要的工具创建虚拟环境。下面的命令使用 uv，在各自目录执行，避免两套 Python 依赖互相影响。
+优先复用已核对 Python 版本与依赖的隔离环境。只为当前任务缺少的工具准备环境，安装前确认授权。下面以 uv 为例，每段仅用于对应工具尚无可用环境的情况。
 
 ```bash
 (
   cd skills/lceda-layout-skill || exit 1
-  uv venv .venv && uv pip install --python .venv/bin/python pypdf
+  test ! -e .venv && uv venv .venv && uv pip install --python .venv/bin/python pypdf
 )
 (
   cd skills/lceda-pcb-automation || exit 1
-  uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
+  test ! -e .venv && uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 )
 ```
 
-已有 `.venv` 时跳过创建。Linux 下使用 PCB 自动化工具时，先在终端设置编辑器路径和板级工作目录。
+激活选定环境后，按实际平台和客户端设置路径。以下为 Linux 示例，`board-a` 替换为当前板名。
 
 ```bash
 cd skills/lceda-pcb-automation
-source .venv/bin/activate
-export LCEDA_BIN="$(command -v lceda-pro)"
+export LCEDA_BIN="${LCEDA_BIN:-$(command -v lceda-pro)}"
 export LCEDA_WORK="$HOME/pcb-work/board-a"
 mkdir -p "$LCEDA_WORK"
 ```
