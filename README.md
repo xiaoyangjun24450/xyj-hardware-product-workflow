@@ -6,7 +6,7 @@
 
 **第一次使用**从 [hardware-product](skills/hardware-product/SKILL.md) 开始。它在项目目录维护 `状态.md`，记录每份成果的版本、依据和确认情况。下次打开项目时，可以从上次确认的位置接着做。
 
-[核心技能](#核心技能) · [EDA 扩展与离线示例](docs/eda.md) · [项目文件约定](skills/hardware-product/shared/conventions.md) · [维护指南](skills/hardware-product/shared/maintaining.md)
+[核心技能](#核心技能) · [EDA 扩展与离线示例](docs/eda.md) · [项目文件约定](skills/hardware-product/shared/project.md) · [维护指南](skills/hardware-product/shared/maintaining.md)
 
 ## 快速开始
 
@@ -62,10 +62,10 @@ bash scripts/link-project.sh "../桌面收纳盒"
 | 绘制原理图、布局布线、导出制板资料 | [hw-pcb-layout](skills/hw-pcb-layout/SKILL.md) | EDA 工程、网表、BOM、Gerber、STEP |
 | 分析运动、传力、回退和卡滞 | [hw-mechanism](skills/hw-mechanism/SKILL.md) | 运动定义、复核意见和验证方法 |
 | 建立外购件和结构模型、准备打印 | [hw-cad-modeling](skills/hw-cad-modeling/SKILL.md) | STEP、GLB、3MF 和打印参数 |
-| 制作装配指导或使用演示 | [hw-animation](skills/hw-animation/SKILL.md) | Blender 场景、视频或帧序列 |
+| 制作装配指导或使用演示 | [hw-animation](skills/hw-animation/SKILL.md) | 可复现的动画、帧序列或交互演示 |
 | 独立核查已有成果 | [hw-review](skills/hw-review/SKILL.md) | 逐项检查结果、证据、未验证项和修正建议 |
 
-**按需准备工具。** 参数化建模使用 build123d，制作打印文件需要目标切片软件，动画使用 Blender。编辑嘉立创 EDA 专业版工程需要带 CLI 的桌面客户端。只整理需求、核对资料或运行核心检查时可跳过这些软件。
+**按需准备工具。** 可复用同版 CAD，参数化建模首选 build123d。动画按交付目标选择 Blender 或其他展示工具。指定原生工程与目标切片仍须实际回读。嘉立创 EDA 按任务核实 CLI、MCP 或离线资料能完成的操作。可用 `bash scripts/eda/check-versions.sh` 离线检查工具来源，缺工具不阻塞独立工作。
 
 ## EDA 工具怎么选
 
@@ -81,7 +81,7 @@ bash scripts/link-project.sh "../桌面收纳盒"
 
 ## 项目如何接续
 
-`hardware-product` 根据项目画像选择适用的步骤。各 `hw-*` 技能完成当前任务后返回回执，由主技能统一登记。单独调用某个能力时，只完成这项请求。
+按[通用约定](skills/hardware-product/shared/conventions.md)从已有输入开始。单项咨询、草稿预检和只读诊断可直接回答。正式项目按实际依赖并行推进，能力任务交回证据，主技能统一登记和确认。某个零件缺图只阻塞依赖它的决定。打印文件和动画按需交付。
 
 | 项目中的位置 | 查什么 |
 | --- | --- |
@@ -97,7 +97,7 @@ bash scripts/link-project.sh "../桌面收纳盒"
 python3 skills/hardware-product/shared/scripts/check_status.py "../桌面收纳盒"
 ```
 
-脚本核对路径、版本和依赖关系。设计质量、实物配合和功能表现仍需各自的验证证据。
+脚本核对登记、必要依赖、确认依据格式和部分文件条件。旧七列表仍可读，更新前按[项目登记与交接](skills/hardware-product/shared/project.md)复查原始依据并补列。退出码 0 不能证明设计质量、资料授权或实物配合。每个适用的必需项都要有可核对的通过证据。
 
 ## 维护仓库
 

@@ -68,6 +68,8 @@ class ProjectCase(unittest.TestCase):
         self.write("外购件/电池/文字描述.md", "# 电池\n版本：v1\n")
         self.write("外购件/电池/接口说明.md", "# 接口\n版本：v1\n")
         self.mkdir("外购件/电池/几何/v1")
+        self.write("外购件/电池/几何/v1/电池.step", "ISO-10303-21;")
+        self.write("外购件/电池/几何/v1/电池.glb", "glTF")
         return [
             '| product.md | 用户流程 | v2 | hardware-product:用户流程@2.0.0 | — | 2026-12-10 "确认" | 有效 |',
             '| 外购件/电池/文字描述.md | 外购件描述 | v1 | hw-sourcing:选型@2.0.0 | product.md v2 | 2026-12-11 "可以" | 有效 |',
@@ -95,12 +97,12 @@ class TestCheck(ProjectCase):
         errs = self.errors(self.run_check())
         self.assertTrue(any(e.item == "外购件/电池/文字描述.md" and "v3" in e.message for e in errs), errs)
 
-    def test_text_without_version_line_is_warning(self):
+    def test_valid_text_without_version_line_is_error(self):
         rows = self.base_project()
         self.write("外购件/电池/文字描述.md", "# 电池\n没有版本行\n")
         self.status(rows)
-        warns = self.warnings(self.run_check())
-        self.assertTrue(any(w.item == "外购件/电池/文字描述.md" and "版本" in w.message for w in warns), warns)
+        errs = self.errors(self.run_check())
+        self.assertTrue(any(w.item == "外购件/电池/文字描述.md" and "版本" in w.message for w in errs), errs)
 
     def test_directory_version_must_match_column(self):
         rows = self.base_project()
@@ -160,14 +162,13 @@ class TestCheck(ProjectCase):
         errs = self.errors(self.run_check())
         self.assertTrue(any(e.item == "product.md" and "状态" in e.message for e in errs), errs)
 
-    def test_valid_on_unconfirmed_upstream_is_warning(self):
+    def test_valid_on_unconfirmed_upstream_is_error(self):
         rows = self.base_project()
         rows[1] = rows[1].replace("| 有效 |", "| 待确认 |")
         self.status(rows)
         findings = self.run_check()
-        self.assertEqual(self.errors(findings), [])
         self.assertTrue(any(w.item == "外购件/电池/接口说明.md" and "未确认" in w.message
-                            for w in self.warnings(findings)))
+                            for w in self.errors(findings)))
 
     def test_multiple_upstreams_and_cycle(self):
         rows = self.base_project()
